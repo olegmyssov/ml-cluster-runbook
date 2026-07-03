@@ -1,0 +1,19 @@
+[Unit]
+Description=Ray worker node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<svcuser>
+# Non-SELinux hosts (e.g. Ubuntu) can run straight from a home-dir env.
+Environment=HOME=/home/<svcuser>
+Environment=PATH=<env-path>/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=<env-path>/bin/ray start --address=HEAD_LAN_IP:6379 --node-ip-address=WORKER_LAN_IP --disable-usage-stats --block
+ExecStop=<env-path>/bin/ray stop
+Restart=always
+RestartSec=10
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

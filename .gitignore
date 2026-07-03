@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Local data / artifacts / models — never commit
+data/
+datasets/
+artifacts/
+mlruns/
+*.db
+*.sqlite
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+*credentials*
+*secret*
+*token*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

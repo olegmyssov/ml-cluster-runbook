@@ -1,0 +1,19 @@
+[Unit]
+Description=Ray head node (GCS + dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<svcuser>
+# On SELinux hosts the env must live outside /home (see docs/ray-on-systemd.md).
+Environment=HOME=/home/<svcuser>
+Environment=PATH=/opt/ray-env/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/ray-env/bin/ray start --head --node-ip-address=HEAD_LAN_IP --port=6379 --dashboard-host=0.0.0.0 --disable-usage-stats --block
+ExecStop=/opt/ray-env/bin/ray stop
+Restart=always
+RestartSec=10
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target
